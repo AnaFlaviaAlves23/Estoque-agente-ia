@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle de Estoque</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Controle de Estoque</h1>
+    <div id="mensagem" data-testid="mensagem" class="msg" role="status">Pronto.</div>
+  </header>
+
+  <nav>
+    <button id="aba-produtos" data-testid="aba-produtos" class="aba ativa">Produtos</button>
+    <button id="aba-pedidos" data-testid="aba-pedidos" class="aba">Pedidos</button>
+  </nav>
+
+  <!-- ===================== PRODUTOS ===================== -->
+  <section id="tela-produtos" data-testid="tela-produtos">
+    <h2>Cadastrar produto</h2>
+    <div class="form">
+      <input id="prod-codigo" data-testid="prod-codigo" placeholder="Código">
+      <input id="prod-descricao" data-testid="prod-descricao" placeholder="Descrição">
+      <input id="prod-preco" data-testid="prod-preco" placeholder="Preço (ex: 25,00)">
+      <input id="prod-estoque" data-testid="prod-estoque" placeholder="Estoque">
+      <button id="btn-cadastrar-produto" data-testid="btn-cadastrar-produto">Cadastrar</button>
+    </div>
+
+    <h2>Editar produto</h2>
+    <div class="form">
+      <input id="edit-codigo" data-testid="edit-codigo" placeholder="Código do produto">
+      <input id="edit-descricao" data-testid="edit-descricao" placeholder="Nova descrição (opcional)">
+      <input id="edit-preco" data-testid="edit-preco" placeholder="Novo preço (opcional)">
+      <button id="btn-salvar-produto" data-testid="btn-salvar-produto">Salvar alterações</button>
+    </div>
+
+    <h2>Ajustar estoque</h2>
+    <div class="form">
+      <input id="ajuste-codigo" data-testid="ajuste-codigo" placeholder="Código do produto">
+      <input id="ajuste-estoque" data-testid="ajuste-estoque" placeholder="Nova quantidade">
+      <button id="btn-ajustar-estoque" data-testid="btn-ajustar-estoque">Ajustar estoque</button>
+    </div>
+
+    <h2>Consultar produtos</h2>
+    <div class="form">
+      <input id="prod-busca" data-testid="prod-busca" placeholder="Buscar por código ou descrição">
+      <button id="btn-buscar-produtos" data-testid="btn-buscar-produtos">Buscar</button>
+    </div>
+    <table id="tabela-produtos" data-testid="tabela-produtos">
+      <thead><tr><th>Código</th><th>Descrição</th><th>Preço</th><th>Estoque</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- ===================== PEDIDOS ===================== -->
+  <section id="tela-pedidos" data-testid="tela-pedidos" hidden>
+    <h2>Novo pedido (rascunho)</h2>
+    <div class="form">
+      <input id="ped-id" data-testid="ped-id" placeholder="Identificador (ex: 001)">
+      <input id="ped-cliente" data-testid="ped-cliente" placeholder="Cliente (opcional)">
+      <button id="btn-criar-pedido" data-testid="btn-criar-pedido">Criar pedido</button>
+    </div>
+
+    <h2>Adicionar item a um rascunho</h2>
+    <div class="form">
+      <input id="item-pedido" data-testid="item-pedido" placeholder="ID do pedido">
+      <input id="item-produto" data-testid="item-produto" placeholder="Código do produto">
+      <input id="item-qtd" data-testid="item-qtd" placeholder="Quantidade">
+      <button id="btn-add-item" data-testid="btn-add-item">Adicionar item</button>
+    </div>
+
+    <h2>Consultar pedidos</h2>
+    <div class="form">
+      <input id="ped-busca" data-testid="ped-busca" placeholder="Buscar por ID ou cliente">
+      <select id="ped-filtro-status" data-testid="ped-filtro-status">
+        <option value="">Todas as situações</option>
+        <option value="RASCUNHO">RASCUNHO</option>
+        <option value="CONFIRMADO">CONFIRMADO</option>
+        <option value="CANCELADO">CANCELADO</option>
+      </select>
+      <button id="btn-buscar-pedidos" data-testid="btn-buscar-pedidos">Buscar</button>
+    </div>
+    <div id="lista-pedidos" data-testid="lista-pedidos"></div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
