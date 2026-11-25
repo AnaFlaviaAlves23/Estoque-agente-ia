@@ -117,7 +117,7 @@ async function carregarPedidos() {
     let botoes = "";
     if (rascunho) botoes = `<button data-testid="btn-confirmar-${p.id}" data-pedido="${p.id}" class="b-confirmar">Confirmar pedido</button>`;
     if (p.status === "CONFIRMADO") botoes = `<button data-testid="btn-cancelar-${p.id}" data-pedido="${p.id}" class="b-cancelar">Cancelar pedido</button>`;
-    // pedido cancelado: sem botão. Para testar o cancelamento repetido existe o campo abaixo.
+    // pedido cancelado: sem botão. Para testar o cancelamento repetido existe o campo "Cancelar pedido por ID".
 
     card.innerHTML = `
       <h3>Pedido <span data-testid="pedido-${p.id}-id">${p.id}</span>
@@ -141,6 +141,14 @@ $("btn-add-item").onclick = () => acao(async () => {
             { product_code: $("item-produto").value.trim(), quantity: $("item-qtd").value });
   $("item-produto").value = ""; $("item-qtd").value = "";
 }, "Item adicionado ao pedido.");
+
+$("btn-cancelar-por-id").onclick = () => {
+  const id = $("cancel-id").value.trim();
+  acao(async () => {
+    await api("POST", `/api/pedidos/${encodeURIComponent(id)}/cancelar`);
+    $("cancel-id").value = "";
+  }, `Pedido ${id} cancelado com sucesso.`);
+};
 
 $("btn-buscar-pedidos").onclick = () => acao(async () => {}, "Consulta de pedidos atualizada.");
 
