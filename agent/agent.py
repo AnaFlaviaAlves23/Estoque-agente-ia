@@ -19,7 +19,7 @@ load_dotenv(ROOT / ".env")
 sys.stdout.reconfigure(encoding="utf-8")
 
 BASE_URL = os.getenv("APP_URL", "http://localhost:8000")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
 MAX_PASSOS = 40
 TIMEOUT_MS = 40000  # limite por chamada ao modelo
 LOG_DIR = Path(__file__).resolve().parent / "logs"
@@ -228,8 +228,8 @@ class Execucao:
                 "conforme": f.get("conforme"), "concluido": bool(self.final)}
 
 
-MODELOS = list(dict.fromkeys([MODEL, "gemini-3.5-flash", "gemini-3.6-flash",
-                              "gemini-4-hydrogen", "gemini-3.1-flash-lite"]))
+# modelos "lite": 500 chamadas por dia e 15 por minuto na camada gratuita
+MODELOS = list(dict.fromkeys([MODEL, "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]))
 ESTADO = {"modelo": None, "raciocinio": True}
 
 
@@ -309,7 +309,7 @@ def rodar_comando(page, client, comando):
         contents.append(types.Content(role="user", parts=respostas))
         if ex.final:
             break
-        time.sleep(1)  # respeita os limites por minuto da camada gratuita
+        time.sleep(4)  # respeita o limite de 15 chamadas por minuto
     return ex.resultado()
 
 
